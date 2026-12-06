@@ -47,7 +47,7 @@
         "url": "https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:400,400i,700,700i"
       }
     ],
-    "uniqCompNum": 37,
+    "uniqCompNum": 38,
     "versionPublish": "6.1.12",
     "imageResize": true,
     "favicon": false,
@@ -834,6 +834,134 @@
           "_params": {}
         },
         {
+          "_name": "features3",
+          "_sourceTheme": "vibem5",
+          "_styles": {
+            "& when not (@fullScreen)": {
+              "padding-top": "(@paddingTop * 1rem)",
+              "padding-bottom": "(@paddingBottom * 1rem)"
+            },
+            "overflow": "hidden",
+            "& when (@bg-type = 'color')": {
+              "background-color": "@bg-value"
+            },
+            "& when (@bg-type = 'image')": {
+              "background-image": "url(@bg-value)"
+            },
+            ".mbr-fallback-image.disabled": {
+              "display": "none"
+            },
+            ".mbr-fallback-image": {
+              "display": "block",
+              "background-size": "cover",
+              "background-position": "center center",
+              "width": "100%",
+              "height": "100%",
+              "position": "absolute",
+              "top": "0",
+              "& when (@bg-type = 'video')": {
+                "background-image": "url(@fallBackImage)"
+              }
+            },
+            "& when (@fullWidth)": {
+              ".container-fluid": {
+                "padding": "0 50px",
+                "margin": "0",
+                "@media (max-width: 992px)": {
+                  "padding": "0 20px"
+                },
+                ".row": {
+                  "padding": "0"
+                }
+              }
+            },
+            ".container": {
+              "@media (max-width: 992px)": {
+                "padding": "0 20px"
+              }
+            },
+            ".row": {
+              "justify-content": "center"
+            },
+            ".title-wrapper": {
+              ".mbr-section-title": {
+                "margin-bottom": "60px",
+                "@media (max-width: 768px)": {
+                  "margin-bottom": "30px"
+                }
+              }
+            },
+            ".card": {
+              "margin-bottom": "42px",
+              "@media (max-width: 992px)": {
+                "margin-bottom": "30px"
+              },
+              ".card-wrapper": {
+                "height": "100%",
+                ".icon-wrap": {
+                  "margin-bottom": "30px",
+                  "@media (max-width: 992px)": {
+                    "margin-bottom": "24px"
+                  },
+                  ".mbr-iconfont": {
+                    "font-size": "42px",
+                    "width": "76px",
+                    "height": "76px",
+                    "border-radius": "100%",
+                    "display": "inline-flex",
+                    "align-items": "center",
+                    "justify-content": "center",
+                    "color": "@icon",
+                    "position": "relative",
+                    "&::after": {
+                      "content": "''",
+                      "position": "absolute",
+                      "top": "0",
+                      "left": "0",
+                      "width": "100%",
+                      "height": "100%",
+                      "border-radius": "100%",
+                      "background-color": "@iconBg",
+                      "opacity": ".1"
+                    }
+                  }
+                },
+                ".mbr-card-title": {
+                  "margin-bottom": "14px",
+                  "line-height": "1.2em"
+                },
+                ".mbr-text": {
+                  "margin-bottom": "0",
+                  "line-height": "1.8em"
+                }
+              }
+            },
+            ".mbr-section-title": {
+              "color": "#2655a6",
+              "text-align": "center"
+            },
+            ".mbr-card-title": {
+              "color": "#ffffff"
+            },
+            ".mbr-text": {
+              "color": "#e3ebf3",
+              "text-align": "center"
+            },
+            ".mbr-card-title, .icon-wrap": {
+              "text-align": "center",
+              "color": "#e3ebf3"
+            }
+          },
+          "_customHTML": "<section data-bs-version=\"5.1\" class=\"features3 vibem5\" group=\"Features\" mbr-class=\"{'mbr-fullscreen': fullScreen, 'mbr-parallax-background': bg.parallax}\">\n\n    <mbr-parameters>\n        <header>Size</header>\n        <input type=\"checkbox\" title=\"Full Screen\" name=\"fullScreen\">\n        <input type=\"checkbox\" title=\"Full Width\" name=\"fullWidth\">\n        <input type=\"range\" inline=\"\" title=\"Top\" name=\"paddingTop\" min=\"0\" max=\"10\" step=\"1\" value=\"5\" condition=\"fullScreen == false\">\n        <input type=\"range\" inline=\"\" title=\"Bottom\" name=\"paddingBottom\" min=\"0\" max=\"10\" step=\"1\" value=\"5\" condition=\"fullScreen == false\">\n        <header>Show/Hide</header>\n        <input type=\"checkbox\" title=\"Title\" name=\"showTitle\" checked=\"\">\n        <header>Cards</header>\n        <select title=\"Amount\" name=\"cards\">\n            <option value=\"1\">1</option>\n            <option value=\"2\">2</option>\n            <option value=\"3\">3</option>\n            <option value=\"4\">4</option>\n            <option value=\"5\">5</option>\n            <option value=\"6\">6</option>\n            <option value=\"7\">7</option>\n            <option value=\"8\" selected=\"\">8</option>\n        </select>\n        <input type=\"checkbox\" title=\"Card Icon\" name=\"showIcon\" checked=\"\">\n        <input type=\"color\" title=\"Icon Color\" value=\"#e3ebf3\" name=\"icon\" condition=\"showIcon\">\n        <input type=\"color\" title=\"Icon BG\" value=\"#2655a6\" name=\"iconBg\" condition=\"showIcon\">\n        <input type=\"checkbox\" title=\"Card Title\" name=\"showCardTitle\" checked=\"\">\n        <input type=\"checkbox\" title=\"Card Text\" name=\"showText\" checked=\"\">\n        <header>Background</header>\n        <fieldset type=\"background\" name=\"bg\" parallax=\"\">\n            <input type=\"image\" title=\"Image\" value=\"\" parallax=\"\">\n            <input type=\"color\" title=\"Color\" value=\"#75a2e3\" selected=\"\">\n        </fieldset>\n        <header condition=\"bg.type === 'video'\">Fallback Image</header>\n        <input type=\"image\" title=\"Fallback Image\" value=\"\" name=\"fallBackImage\" condition=\"bg.type === 'video'\">\n        <input type=\"checkbox\" title=\"Overlay\" name=\"overlay\" condition=\"bg.type !== 'color'\">\n        <input type=\"color\" title=\"Overlay Color\" name=\"overlayColor\" value=\"#e3ebf3\" condition=\"overlay &amp;&amp; bg.type !== 'color'\">\n        <input type=\"range\" inline=\"\" title=\"Opacity\" name=\"overlayOpacity\" min=\"0\" max=\"1\" step=\"0.1\" value=\"0.4\" condition=\"overlay &amp;&amp; bg.type !== 'color'\">\n    </mbr-parameters>\n\n    <div class=\"mbr-fallback-image disabled\" mbr-if=\"bg.type == 'video'\"></div>\n    <div class=\"mbr-overlay\" mbr-if=\"overlay &amp;&amp; bg.type!== 'color'\" mbr-style=\"{'opacity': overlayOpacity, 'background-color': overlayColor}\">\n    </div>\n\n    <div mbr-class=\"{'container': !fullWidth, 'container-fluid': fullWidth}\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <div class=\"title-wrapper\">\n                    <h2 class=\"mbr-section-title mbr-fonts-style\" data-app-selector=\".mbr-section-title\" mbr-theme-style=\"display-2\" mbr-if=\"showTitle\">\n                        <b>Our Highlights &amp; Features</b></h2>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont icon54-v1-hotel-bell mobi-mbri-alert mobi-mbri\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\"><b>Check-in/Check-out <br>(min. 18 years old)</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">Check-in: 15:00-21:00 / <br>Check-out: 08:00-10:30</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 1\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont icon54-v4-black-cat socicon-zynga socicon\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Pets Welcome!</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">Pets upon request</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 2\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont mbri-map-pin\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\"><b>Beachside Location</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">Within walking distance of sandy&nbsp; Livadia Beach.</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 3\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont mobi-mbri-wifi mobi-mbri\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Free WiFi<br></b>\n                    </h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">WiFi is available in all areas and is free of charge.\n                    </p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 4\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont fa-coffee fa\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Amazing Breakfast</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">Start your day with a full belly - Continental breakfast is served daily in the breakfast area.</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 5\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont imind-credit-card2 mbri-credit-card\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Accepted payment methods</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">We accept MasterCard, Visa</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 6\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont mbri-trash\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Daily Housekeeping</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">\n                        Enjoy a clean and welcoming room.\n                    </p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 7\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon=\"\" class=\"mbr-iconfont mobi-mbri-hearth mobi-mbri\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Unforgettable <br> Experience</b>\n                    </h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">A welcoming and personal atmosphere.\n                    </p>\n                </div>\n            </div>\n        </div>\n    </div>\n</section>",
+          "_anchor": "features3-11",
+          "_isUserblock": true,
+          "_cid": "vD3yrgQpS7",
+          "_protectedParams": [],
+          "_global": false,
+          "_once": false,
+          "_params": {}
+        },
+        {
           "alias": false,
           "_styles": {
             "& when not (@fullScreen)": {
@@ -1046,7 +1174,7 @@
           },
           "_name": "afeatures1",
           "_sourceTheme": "homem5",
-          "_customHTML": "<section data-bs-version=\"5.1\" class=\"features1 homem5\" group=\"Features\">\n    <mbr-parameters>\n        <header>Size</header>\n        <input type=\"checkbox\" title=\"Full Width\" name=\"fullWidth\" checked>\n        <input type=\"range\" inline title=\"Top\" name=\"paddingTop\" min=\"0\" max=\"10\" step=\"1\" value=\"5\">\n        <input type=\"range\" inline title=\"Bottom\" name=\"paddingBottom\" min=\"0\" max=\"10\" step=\"1\" value=\"1\">\n        <header>Show/Hide</header>\n        <input type=\"checkbox\" name=\"showTitle\" title=\"Title\">\n        <input type=\"checkbox\" name=\"showSubtitle\" title=\"Subtitle\">\n        <header>Cards</header>\n        <select title=\"Count\" name=\"cardsCount\">\n            <option value=\"1\">1</option>\n            <option value=\"2\" selected>2</option>\n        </select>\n        <input type=\"range\" name=\"imageHeight\" title=\"Height\" min=\"1\" max=\"6\" step=\"1\" value=\"4\">\n        <input type=\"checkbox\" name=\"showCardTitle\" title=\"Title\" checked>\n        <input type=\"checkbox\" name=\"showText\" title=\"Text\" checked>\n        <input type=\"checkbox\" name=\"showButtons\" title=\"Buttons\" checked>\n        <input type=\"image\" title=\"Item 1 Bg\" name=\"item1Bg\" value=\"@PROJECT_PATH@/assets/images/img-d8789e4c222f1ef12e617fbeb6aa5ec3-v.webp\">\n        <input type=\"image\" title=\"Item 2 Bg\" name=\"item2Bg\" value=\"@PROJECT_PATH@/assets/images/img-3993ca5fa0c9474bb6f90e14330be1c0-v-1200x1600.jpg\" condition=\"cardsCount > 1\">\n        <input type=\"color\" title=\"Item Overlay\" name=\"itemBgOverlay\" value=\"#436cb2\">\n        <input type=\"range\" inline title=\"Item Overlay Opacity\" name=\"itemBgOpacity\" min=\"0\" max=\"1\" step=\"0.1\" value=\"0.2\">\n        <header>Background</header>\n        <fieldset type=\"background\" name=\"bg\" required>\n            <input type=\"image\" title=\"Image\" value=\"@THEME_PATH@/components/_images/background1.jpg\">\n            <input type=\"color\" title=\"Color\" value=\"#75a2e3\" selected>\n        </fieldset>\n        <input type=\"checkbox\" title=\"Overlay\" name=\"overlay\" condition=\"bg.type !== 'color'\" checked>\n        <input type=\"color\" title=\"Overlay Color\" name=\"overlayColor\" value=\"#1a1e21\" condition=\"overlay && bg.type == 'image'\">\n        <input type=\"range\" inline title=\"Opacity\" name=\"overlayOpacity\" min=\"0\" max=\"1\" step=\"0.1\" value=\"0.1\" condition=\"overlay && bg.type == 'image'\">\n    </mbr-parameters>\n    <div class=\"mbr-overlay\" mbr-if=\"overlay && bg.type !== 'color'\"></div>\n    <div mbr-class=\"{'container': !fullWidth, 'container-fluid': fullWidth}\">\n        <div class=\"mbr-section-head\" mbr-if=\"showTitle || showSubtitle\">\n            <h4 class=\"mbr-section-title mbr-fonts-style align-center mb-0\" mbr-theme-style=\"display-2\" mbr-if=\"showTitle\" data-app-selector=\".mbr-section-title\">\n                Vitae proin\n            </h4>\n            <h5 class=\"mbr-section-subtitle mbr-fonts-style align-center mb-0\" mbr-theme-style=\"display-5\" mbr-if=\"showSubtitle\" data-app-selector=\".mbr-section-subtitle\">\n                Quisque non tellus orci ac auctor augue mauris\n            </h5>\n        </div>\n\n        <div class=\"row\">\n\n            <div class=\"item border-item\">\n                <div class=\"item-wrap\">\n                    <h5 class=\"item-title mbr-fonts-style mb-0\" mbr-theme-style=\"display-2\" data-app-selector=\".item-title\" mbr-if=\"showCardTitle\">Hotel Helliniko</h5>\n                    <div class=\"mbr-section-btn item-footer align-center mt-auto mb-auto\" mbr-if=\"showButtons\" data-toolbar=\"-mbrBtnMove,-mbrBtnAdd\" mbr-buttons mbr-theme-style=\"display-5\"><a class=\"btn item-btn btn-info\" target=\"_blank\" data-app-placeholder=\"Type Text\">Discover welcoming rooms, genuine Greek hospitality and the perfect starting point for exploring Paros.</a></div>\n                    <p class=\"mbr-text mbr-fonts-style mt-1\" mbr-if=\"showText\" mbr-theme-style=\"display-5\" data-app-selector=\".mbr-text\">Authentic Hospitality</p>\n                </div>\n            </div>\n\n            <div class=\"item border-item\" mbr-if=\"cardsCount > 1\">\n                <div class=\"item-wrap\">\n                    <h5 class=\"item-title mbr-fonts-style mb-0\" mbr-theme-style=\"display-2\" data-app-selector=\".item-title\" mbr-if=\"showCardTitle\">Studios Helliniko</h5>\n                    <div class=\"mbr-section-btn item-footer align-center mt-auto mb-auto\" mbr-if=\"showButtons\" data-toolbar=\"-mbrBtnMove,-mbrBtnAdd\" mbr-buttons mbr-theme-style=\"display-5\"><a class=\"btn item-btn btn-info\" target=\"_blank\" data-app-placeholder=\"Type Text\">Enjoy the freedom of self-catering accommodation, private terraces and peaceful garden surroundings.</a></div>\n                    <p class=\"mbr-text mbr-fonts-style mt-1\" mbr-if=\"showText\" mbr-theme-style=\"display-5\" data-app-selector=\".mbr-text\">Your Own Little Retreat in Paros</p>\n                </div>\n            </div>\n\n        </div>\n    </div>\n</section>",
+          "_customHTML": "<section data-bs-version=\"5.1\" class=\"features1 homem5\" group=\"Features\">\n    <mbr-parameters>\n        <header>Size</header>\n        <input type=\"checkbox\" title=\"Full Width\" name=\"fullWidth\" checked>\n        <input type=\"range\" inline title=\"Top\" name=\"paddingTop\" min=\"0\" max=\"10\" step=\"1\" value=\"5\">\n        <input type=\"range\" inline title=\"Bottom\" name=\"paddingBottom\" min=\"0\" max=\"10\" step=\"1\" value=\"1\">\n        <header>Show/Hide</header>\n        <input type=\"checkbox\" name=\"showTitle\" title=\"Title\">\n        <input type=\"checkbox\" name=\"showSubtitle\" title=\"Subtitle\">\n        <header>Cards</header>\n        <select title=\"Count\" name=\"cardsCount\">\n            <option value=\"1\">1</option>\n            <option value=\"2\" selected>2</option>\n        </select>\n        <input type=\"range\" name=\"imageHeight\" title=\"Height\" min=\"1\" max=\"6\" step=\"1\" value=\"4\">\n        <input type=\"checkbox\" name=\"showCardTitle\" title=\"Title\" checked>\n        <input type=\"checkbox\" name=\"showText\" title=\"Text\" checked>\n        <input type=\"checkbox\" name=\"showButtons\" title=\"Buttons\" checked>\n        <input type=\"image\" title=\"Item 1 Bg\" name=\"item1Bg\" value=\"@PROJECT_PATH@/assets/images/img-d8789e4c222f1ef12e617fbeb6aa5ec3-v.webp\">\n        <input type=\"image\" title=\"Item 2 Bg\" name=\"item2Bg\" value=\"@PROJECT_PATH@/assets/images/img-3993ca5fa0c9474bb6f90e14330be1c0-v-1200x1600.jpg\" condition=\"cardsCount > 1\">\n        <input type=\"color\" title=\"Item Overlay\" name=\"itemBgOverlay\" value=\"#436cb2\">\n        <input type=\"range\" inline title=\"Item Overlay Opacity\" name=\"itemBgOpacity\" min=\"0\" max=\"1\" step=\"0.1\" value=\"0.2\">\n        <header>Background</header>\n        <fieldset type=\"background\" name=\"bg\" required>\n            <input type=\"image\" title=\"Image\" value=\"@THEME_PATH@/components/_images/background1.jpg\">\n            <input type=\"color\" title=\"Color\" value=\"#75a2e3\" selected>\n        </fieldset>\n        <input type=\"checkbox\" title=\"Overlay\" name=\"overlay\" condition=\"bg.type !== 'color'\" checked>\n        <input type=\"color\" title=\"Overlay Color\" name=\"overlayColor\" value=\"#1a1e21\" condition=\"overlay && bg.type == 'image'\">\n        <input type=\"range\" inline title=\"Opacity\" name=\"overlayOpacity\" min=\"0\" max=\"1\" step=\"0.1\" value=\"0.1\" condition=\"overlay && bg.type == 'image'\">\n    </mbr-parameters>\n    <div class=\"mbr-overlay\" mbr-if=\"overlay && bg.type !== 'color'\"></div>\n    <div mbr-class=\"{'container': !fullWidth, 'container-fluid': fullWidth}\">\n        <div class=\"mbr-section-head\" mbr-if=\"showTitle || showSubtitle\">\n            <h4 class=\"mbr-section-title mbr-fonts-style align-center mb-0\" mbr-theme-style=\"display-2\" mbr-if=\"showTitle\" data-app-selector=\".mbr-section-title\">\n                Vitae proin\n            </h4>\n            <h5 class=\"mbr-section-subtitle mbr-fonts-style align-center mb-0\" mbr-theme-style=\"display-5\" mbr-if=\"showSubtitle\" data-app-selector=\".mbr-section-subtitle\">\n                Quisque non tellus orci ac auctor augue mauris\n            </h5>\n        </div>\n\n        <div class=\"row\">\n\n            <div class=\"item border-item\">\n                <div class=\"item-wrap\">\n                    <h5 class=\"item-title mbr-fonts-style mb-0\" mbr-theme-style=\"display-2\" data-app-selector=\".item-title\" mbr-if=\"showCardTitle\"><a href=\"page1.html#afeatures7-8\" class=\"text-primary\">Hotel Helliniko</a></h5>\n                    <div class=\"mbr-section-btn item-footer align-center mt-auto mb-auto\" mbr-if=\"showButtons\" data-toolbar=\"-mbrBtnMove,-mbrBtnAdd\" mbr-buttons mbr-theme-style=\"display-5\"><a class=\"btn item-btn btn-info\" target=\"_blank\" data-app-placeholder=\"Type Text\" href=\"page1.html#afeatures7-8\">Discover welcoming rooms, genuine Greek hospitality and the perfect starting point for exploring Paros.</a></div>\n                    <p class=\"mbr-text mbr-fonts-style mt-1\" mbr-if=\"showText\" mbr-theme-style=\"display-5\" data-app-selector=\".mbr-text\">Authentic Hospitality</p>\n                </div>\n            </div>\n\n            <div class=\"item border-item\" mbr-if=\"cardsCount > 1\">\n                <div class=\"item-wrap\">\n                    <h5 class=\"item-title mbr-fonts-style mb-0\" mbr-theme-style=\"display-2\" data-app-selector=\".item-title\" mbr-if=\"showCardTitle\"><a href=\"page2.html#afeatures7-o\" class=\"text-primary\">Studios Helliniko</a></h5>\n                    <div class=\"mbr-section-btn item-footer align-center mt-auto mb-auto\" mbr-if=\"showButtons\" data-toolbar=\"-mbrBtnMove,-mbrBtnAdd\" mbr-buttons mbr-theme-style=\"display-5\"><a class=\"btn item-btn btn-info\" target=\"_blank\" data-app-placeholder=\"Type Text\" href=\"page2.html#afeatures7-o\">Enjoy the freedom of self-catering accommodation, private terraces and peaceful garden surroundings.</a></div>\n                    <p class=\"mbr-text mbr-fonts-style mt-1\" mbr-if=\"showText\" mbr-theme-style=\"display-5\" data-app-selector=\".mbr-text\">Your Own Little Retreat in Paros</p>\n                </div>\n            </div>\n\n        </div>\n    </div>\n</section>",
           "_cid": "ty7iImXjL2",
           "_anchor": "afeatures1-5",
           "_protectedParams": [],
@@ -1143,134 +1271,6 @@
           "_anchor": "afeatures4-1",
           "_isUserblock": true,
           "_cid": "vD1UhZV36x",
-          "_protectedParams": [],
-          "_global": false,
-          "_once": false,
-          "_params": {}
-        },
-        {
-          "_name": "features3",
-          "_sourceTheme": "vibem5",
-          "_styles": {
-            "& when not (@fullScreen)": {
-              "padding-top": "(@paddingTop * 1rem)",
-              "padding-bottom": "(@paddingBottom * 1rem)"
-            },
-            "overflow": "hidden",
-            "& when (@bg-type = 'color')": {
-              "background-color": "@bg-value"
-            },
-            "& when (@bg-type = 'image')": {
-              "background-image": "url(@bg-value)"
-            },
-            ".mbr-fallback-image.disabled": {
-              "display": "none"
-            },
-            ".mbr-fallback-image": {
-              "display": "block",
-              "background-size": "cover",
-              "background-position": "center center",
-              "width": "100%",
-              "height": "100%",
-              "position": "absolute",
-              "top": "0",
-              "& when (@bg-type = 'video')": {
-                "background-image": "url(@fallBackImage)"
-              }
-            },
-            "& when (@fullWidth)": {
-              ".container-fluid": {
-                "padding": "0 50px",
-                "margin": "0",
-                "@media (max-width: 992px)": {
-                  "padding": "0 20px"
-                },
-                ".row": {
-                  "padding": "0"
-                }
-              }
-            },
-            ".container": {
-              "@media (max-width: 992px)": {
-                "padding": "0 20px"
-              }
-            },
-            ".row": {
-              "justify-content": "center"
-            },
-            ".title-wrapper": {
-              ".mbr-section-title": {
-                "margin-bottom": "60px",
-                "@media (max-width: 768px)": {
-                  "margin-bottom": "30px"
-                }
-              }
-            },
-            ".card": {
-              "margin-bottom": "42px",
-              "@media (max-width: 992px)": {
-                "margin-bottom": "30px"
-              },
-              ".card-wrapper": {
-                "height": "100%",
-                ".icon-wrap": {
-                  "margin-bottom": "30px",
-                  "@media (max-width: 992px)": {
-                    "margin-bottom": "24px"
-                  },
-                  ".mbr-iconfont": {
-                    "font-size": "42px",
-                    "width": "76px",
-                    "height": "76px",
-                    "border-radius": "100%",
-                    "display": "inline-flex",
-                    "align-items": "center",
-                    "justify-content": "center",
-                    "color": "@icon",
-                    "position": "relative",
-                    "&::after": {
-                      "content": "''",
-                      "position": "absolute",
-                      "top": "0",
-                      "left": "0",
-                      "width": "100%",
-                      "height": "100%",
-                      "border-radius": "100%",
-                      "background-color": "@iconBg",
-                      "opacity": ".1"
-                    }
-                  }
-                },
-                ".mbr-card-title": {
-                  "margin-bottom": "14px",
-                  "line-height": "1.2em"
-                },
-                ".mbr-text": {
-                  "margin-bottom": "0",
-                  "line-height": "1.8em"
-                }
-              }
-            },
-            ".mbr-section-title": {
-              "color": "#2655a6",
-              "text-align": "center"
-            },
-            ".mbr-card-title": {
-              "color": "#ffffff"
-            },
-            ".mbr-text": {
-              "color": "#e3ebf3",
-              "text-align": "center"
-            },
-            ".mbr-card-title, .icon-wrap": {
-              "text-align": "center",
-              "color": "#e3ebf3"
-            }
-          },
-          "_customHTML": "<section data-bs-version=\"5.1\" class=\"features3 vibem5\" group=\"Features\" mbr-class=\"{'mbr-fullscreen': fullScreen, 'mbr-parallax-background': bg.parallax}\">\n\n    <mbr-parameters>\n        <header>Size</header>\n        <input type=\"checkbox\" title=\"Full Screen\" name=\"fullScreen\">\n        <input type=\"checkbox\" title=\"Full Width\" name=\"fullWidth\">\n        <input type=\"range\" inline title=\"Top\" name=\"paddingTop\" min=\"0\" max=\"10\" step=\"1\" value=\"5\" condition=\"fullScreen == false\">\n        <input type=\"range\" inline title=\"Bottom\" name=\"paddingBottom\" min=\"0\" max=\"10\" step=\"1\" value=\"5\" condition=\"fullScreen == false\">\n        <header>Show/Hide</header>\n        <input type=\"checkbox\" title=\"Title\" name=\"showTitle\" checked>\n        <header>Cards</header>\n        <select title=\"Amount\" name=\"cards\">\n            <option value=\"1\">1</option>\n            <option value=\"2\">2</option>\n            <option value=\"3\">3</option>\n            <option value=\"4\" selected>4</option>\n            <option value=\"5\">5</option>\n            <option value=\"6\">6</option>\n            <option value=\"7\">7</option>\n            <option value=\"8\">8</option>\n        </select>\n        <input type=\"checkbox\" title=\"Card Icon\" name=\"showIcon\" checked>\n        <input type=\"color\" title=\"Icon Color\" value=\"#e3ebf3\" name=\"icon\" condition=\"showIcon\">\n        <input type=\"color\" title=\"Icon BG\" value=\"#2655a6\" name=\"iconBg\" condition=\"showIcon\">\n        <input type=\"checkbox\" title=\"Card Title\" name=\"showCardTitle\" checked>\n        <input type=\"checkbox\" title=\"Card Text\" name=\"showText\" checked>\n        <header>Background</header>\n        <fieldset type=\"background\" name=\"bg\" parallax>\n            <input type=\"image\" title=\"Image\" value parallax>\n            <input type=\"color\" title=\"Color\" value=\"#75a2e3\" selected>\n        </fieldset>\n        <header condition=\"bg.type === 'video'\">Fallback Image</header>\n        <input type=\"image\" title=\"Fallback Image\" value name=\"fallBackImage\" condition=\"bg.type === 'video'\">\n        <input type=\"checkbox\" title=\"Overlay\" name=\"overlay\" condition=\"bg.type !== 'color'\">\n        <input type=\"color\" title=\"Overlay Color\" name=\"overlayColor\" value=\"#e3ebf3\" condition=\"overlay && bg.type !== 'color'\">\n        <input type=\"range\" inline title=\"Opacity\" name=\"overlayOpacity\" min=\"0\" max=\"1\" step=\"0.1\" value=\"0.4\" condition=\"overlay && bg.type !== 'color'\">\n    </mbr-parameters>\n\n    <div class=\"mbr-fallback-image disabled\" mbr-if=\"bg.type == 'video'\"></div>\n    <div class=\"mbr-overlay\" mbr-if=\"overlay && bg.type!== 'color'\" mbr-style=\"{'opacity': overlayOpacity, 'background-color': overlayColor}\">\n    </div>\n\n    <div mbr-class=\"{'container': !fullWidth, 'container-fluid': fullWidth}\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <div class=\"title-wrapper\">\n                    <h2 class=\"mbr-section-title mbr-fonts-style\" data-app-selector=\".mbr-section-title\" mbr-theme-style=\"display-2\" mbr-if=\"showTitle\">\n                        <b>Our Highlights &amp; Features</b></h2>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont icon54-v1-hotel-bell mobi-mbri-alert mobi-mbri\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\"><b>Check-in/Check-out</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">Check-in: 15:00-21:00 / <br>Check-out: 08:00-10:30</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 1\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont icon54-v4-black-cat socicon-zynga socicon\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Pets Welcome!</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">Pets upon request</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 2\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont mbrib-credit-card\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Check-in/Check-out (min 18 years old)</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">We accept MasterCard, Visa</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 3\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont mobi-mbri-wifi mobi-mbri\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Free WiFi<br></b>\n                    </h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">WiFi is available in all areas and is free of charge.\n                    </p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 4\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont fa-coffee fa\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-7\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Amazing Breakfast</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">Start your day with a full belly - Continental breakfast is served daily in the breakfast area.</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 5\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont imind-credit-card2\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-7\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Accepted payment methods</b></h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">We accept MasterCard, Visa</p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 6\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont mobi-mbri-smile-face mobi-mbri\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-7\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Positive <br> Impact</b>\n                    </h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">\n                        Many rap festivals have a social impact component, using the platform to raise awareness and\n                        support social causes.\n                    </p>\n                </div>\n            </div>\n            <div class=\"card col-12 col-lg-3 col-md-6\" mbr-if=\"cards > 7\">\n                <div class=\"card-wrapper\">\n                    <div class=\"icon-wrap\" mbr-if=\"showIcon\">\n                        <span mbr-icon class=\"mbr-iconfont mobi-mbri-hearth mobi-mbri\"></span>\n                    </div>\n                    <h1 class=\"mbr-card-title mbr-fonts-style\" mbr-theme-style=\"display-7\" data-app-selector=\".mbr-card-title, .icon-wrap\" mbr-if=\"showCardTitle\">\n                        <b>Unforgettable <br> Experience</b>\n                    </h1>\n                    <p class=\"mbr-text mbr-fonts-style\" mbr-theme-style=\"display-4\" data-app-selector=\".mbr-text\" mbr-if=\"showText\">\n                        A rap festival can be a memorable experience, providing attendees with an opportunity to see\n                        their favorite artists live.\n                    </p>\n                </div>\n            </div>\n        </div>\n    </div>\n</section>",
-          "_anchor": "features3-4",
-          "_isUserblock": true,
-          "_cid": "vD25GEzl73",
           "_protectedParams": [],
           "_global": false,
           "_once": false,

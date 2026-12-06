@@ -1396,6 +1396,105 @@ strong {
     margin-top: 20px;
   }
 }
+.cid-vD3yrgQpS7 {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+  background-color: #75a2e3;
+}
+.cid-vD3yrgQpS7 .mbr-fallback-image.disabled {
+  display: none;
+}
+.cid-vD3yrgQpS7 .mbr-fallback-image {
+  display: block;
+  background-size: cover;
+  background-position: center center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+}
+@media (max-width: 992px) {
+  .cid-vD3yrgQpS7 .container {
+    padding: 0 20px;
+  }
+}
+.cid-vD3yrgQpS7 .row {
+  justify-content: center;
+}
+.cid-vD3yrgQpS7 .title-wrapper .mbr-section-title {
+  margin-bottom: 60px;
+}
+@media (max-width: 768px) {
+  .cid-vD3yrgQpS7 .title-wrapper .mbr-section-title {
+    margin-bottom: 30px;
+  }
+}
+.cid-vD3yrgQpS7 .card {
+  margin-bottom: 42px;
+}
+@media (max-width: 992px) {
+  .cid-vD3yrgQpS7 .card {
+    margin-bottom: 30px;
+  }
+}
+.cid-vD3yrgQpS7 .card .card-wrapper {
+  height: 100%;
+}
+.cid-vD3yrgQpS7 .card .card-wrapper .icon-wrap {
+  margin-bottom: 30px;
+}
+@media (max-width: 992px) {
+  .cid-vD3yrgQpS7 .card .card-wrapper .icon-wrap {
+    margin-bottom: 24px;
+  }
+}
+.cid-vD3yrgQpS7 .card .card-wrapper .icon-wrap .mbr-iconfont {
+  font-size: 42px;
+  width: 76px;
+  height: 76px;
+  border-radius: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e3ebf3;
+  position: relative;
+}
+.cid-vD3yrgQpS7 .card .card-wrapper .icon-wrap .mbr-iconfont::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 100%;
+  background-color: #2655a6;
+  opacity: .1;
+}
+.cid-vD3yrgQpS7 .card .card-wrapper .mbr-card-title {
+  margin-bottom: 14px;
+  line-height: 1.2em;
+}
+.cid-vD3yrgQpS7 .card .card-wrapper .mbr-text {
+  margin-bottom: 0;
+  line-height: 1.8em;
+}
+.cid-vD3yrgQpS7 .mbr-section-title {
+  color: #2655a6;
+  text-align: center;
+}
+.cid-vD3yrgQpS7 .mbr-card-title {
+  color: #ffffff;
+}
+.cid-vD3yrgQpS7 .mbr-text {
+  color: #e3ebf3;
+  text-align: center;
+}
+.cid-vD3yrgQpS7 .mbr-card-title,
+.cid-vD3yrgQpS7 .icon-wrap {
+  text-align: center;
+  color: #e3ebf3;
+}
 .cid-vD2kW9RLTL {
   padding-top: 5rem;
   padding-bottom: 5rem;
@@ -1667,105 +1766,6 @@ strong {
   width: 100%;
   aspect-ratio: 0.75;
   object-fit: cover;
-}
-.cid-vD25GEzl73 {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-  overflow: hidden;
-  background-color: #75a2e3;
-}
-.cid-vD25GEzl73 .mbr-fallback-image.disabled {
-  display: none;
-}
-.cid-vD25GEzl73 .mbr-fallback-image {
-  display: block;
-  background-size: cover;
-  background-position: center center;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-}
-@media (max-width: 992px) {
-  .cid-vD25GEzl73 .container {
-    padding: 0 20px;
-  }
-}
-.cid-vD25GEzl73 .row {
-  justify-content: center;
-}
-.cid-vD25GEzl73 .title-wrapper .mbr-section-title {
-  margin-bottom: 60px;
-}
-@media (max-width: 768px) {
-  .cid-vD25GEzl73 .title-wrapper .mbr-section-title {
-    margin-bottom: 30px;
-  }
-}
-.cid-vD25GEzl73 .card {
-  margin-bottom: 42px;
-}
-@media (max-width: 992px) {
-  .cid-vD25GEzl73 .card {
-    margin-bottom: 30px;
-  }
-}
-.cid-vD25GEzl73 .card .card-wrapper {
-  height: 100%;
-}
-.cid-vD25GEzl73 .card .card-wrapper .icon-wrap {
-  margin-bottom: 30px;
-}
-@media (max-width: 992px) {
-  .cid-vD25GEzl73 .card .card-wrapper .icon-wrap {
-    margin-bottom: 24px;
-  }
-}
-.cid-vD25GEzl73 .card .card-wrapper .icon-wrap .mbr-iconfont {
-  font-size: 42px;
-  width: 76px;
-  height: 76px;
-  border-radius: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #e3ebf3;
-  position: relative;
-}
-.cid-vD25GEzl73 .card .card-wrapper .icon-wrap .mbr-iconfont::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 100%;
-  background-color: #2655a6;
-  opacity: .1;
-}
-.cid-vD25GEzl73 .card .card-wrapper .mbr-card-title {
-  margin-bottom: 14px;
-  line-height: 1.2em;
-}
-.cid-vD25GEzl73 .card .card-wrapper .mbr-text {
-  margin-bottom: 0;
-  line-height: 1.8em;
-}
-.cid-vD25GEzl73 .mbr-section-title {
-  color: #2655a6;
-  text-align: center;
-}
-.cid-vD25GEzl73 .mbr-card-title {
-  color: #ffffff;
-}
-.cid-vD25GEzl73 .mbr-text {
-  color: #e3ebf3;
-  text-align: center;
-}
-.cid-vD25GEzl73 .mbr-card-title,
-.cid-vD25GEzl73 .icon-wrap {
-  text-align: center;
-  color: #e3ebf3;
 }
 .cid-vD29lv1zDY {
   padding-top: 5rem;
