@@ -93,3 +93,9 @@ nav{gap:16px}nav a{font-size:.72rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .copy{text-shadow:0 2px 14px #06182c80}.copy svg{filter:drop-shadow(0 1px 3px #06182c88)}.copy .cta{background:#071d3533}@media(max-height:670px) and (max-width:700px){.hero{height:max(238px,calc((100svh - 76px)/2))}.copy svg{width:44px}.copy h2{font-size:2.25rem}}
+.brand{mix-blend-mode:multiply;overflow:hidden;line-height:0}
+.brand img{width:148px;margin:-20px 0;display:block}
+header{background:var(--light)}
+:root{--bar:118px}
+@media(max-width:850px){:root{--bar:94px}.brand img{width:119px;margin:-17px 0}}
+@media(max-height:670px) and (max-width:700px){.hero{height:max(225px,calc((100svh - 98px)/2))}}
