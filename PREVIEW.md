@@ -5,3 +5,5 @@ Serve dist as the static web root. The preview uses Cloudflare Workers Static As
 Content comes from the production dataset of Sanity project tsm5gfmj. Edit the two properties at https://helliniko-paros.sanity.studio/ and preserve keyName values hotel and studios. The image fields override local images. Keep dist/content.json in sync as an offline fallback for CMS failures.
 
 Before going live allow the production origin in Sanity CORS, remove the noindex metadata in the three HTML files, and check the room photographs and booking links. The existing domain still serves the original website.
+
+English is the default. The EN / EL controls save the selected language in local storage on the same origin. Greek copy is maintained in dist/language.js, keyed by English source text. Update the Greek entries when editing English fields in Sanity. The transport information, FAQ and island guide live in dist/index.html. The original bilingual guest directory is served at /hotel-guide.pdf.

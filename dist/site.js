@@ -13,6 +13,7 @@ let properties,current
 function popup(html,photo=false){
  dialog.classList.toggle('photo',photo)
  panel.innerHTML=html
+ translate(panel)
  if(!dialog.open)dialog.showModal()
 }
 dialog.querySelector('button').onclick=()=>dialog.close()
@@ -24,7 +25,7 @@ function booking(p){
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
  if(!button||!properties)return
- if(button.id==='menu')popup('<b>Menu</b>'+[['/','Home'],...properties.map(p=>[link(p),p.title]),...(current?[['#rooms',label(current)==='Hotel'?'Rooms':'Studio types'],['#gallery','Gallery']]:[]),['/#paros','Discover Paros'],['#contact','Contact']].map(([href,name])=>'<a class="navlink" href="'+href+'">'+name+'</a>').join(''))
+ if(button.id==='menu')popup('<b>Menu</b>'+[['/','Home'],...properties.map(p=>[link(p),p.title]),...(current?[['#rooms',label(current)==='Hotel'?'Rooms':'Studio types'],['#gallery','Gallery']]:[]),['/#paros','Discover Paros'],['/#getting-here','Getting here'],['/#faq','FAQ'],['/hotel-guide.pdf','Hotel Guide'],['#contact','Contact']].map(([href,name])=>'<a class="navlink" href="'+href+'">'+name+'</a>').join(''))
  if(button.id==='book'||button.matches('[data-book]'))booking(current)
  if(button.dataset.choice)booking(properties.find(v=>v.keyName===button.dataset.choice))
  if(button.matches('[data-photo]'))popup(button.innerHTML,true)
@@ -41,14 +42,14 @@ function home(){
  <div class="copy"><svg viewBox="0 0 82 64" aria-hidden="true">${icon[i]}</svg><h2>${p.title}</h2><span class="cta">Explore ${label(p)}</span></div></a>
  <div class="switch">${[0,1,2].map(n=>`<button aria-label="${p.title} photo ${n+1}" aria-pressed="${n===0}" data-slide="${n}"></button>`).join('')}</div>
  </article>`).join('')+`</div>
- <a href="#paros" class="location"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Parikia, Paros · Greece</a>
- <section id="paros"><img loading="lazy" src="/images/27.webp" alt="A view of Parikia through a stone arch"><div><b>Discover Paros</b><h1>By Livadia Beach</h1><p>Both Helliniko properties are a short walk from the sand. Follow the waterfront into Parikia for dinner, or spend the afternoon exploring the narrow lanes of the old town.</p><a class="cta" href="https://www.google.com/maps/search/?api=1&query=Hotel+Helliniko+Paros" target="_blank" rel="noopener">View on map</a></div></section>`
+ <a href="#getting-here" class="location"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Parikia, Paros · Greece <span>Getting here</span></a>
+ <section id="paros"><img loading="lazy" src="/images/27.webp" alt="A harbour seen through a stone arch"><div><b>Discover Paros</b><h1>By Livadia Beach</h1><p>Both Helliniko properties are a short walk from the sand. Follow the waterfront into Parikia for dinner, or spend the afternoon exploring the narrow lanes of the old town.</p><a class="cta" href="#island">Things to do</a></div></section>`
 }
 function property(p){
  const rooms=key==='hotel'?'Rooms':'Studios'
  document.title=p.title+' · Paros'
  main.className='inside'
- main.innerHTML=`<nav><a href="#rooms">${rooms}</a><a href="#gallery">Gallery</a><a href="/#paros">Location</a><a href="#contact">Contact</a></nav>
+ main.innerHTML=`<nav><a href="#rooms">${rooms}</a><a href="#gallery">Gallery</a><a href="/#getting-here">Getting here</a><a href="/hotel-guide.pdf" target="_blank" rel="noopener">Hotel Guide</a><a href="#contact">Contact</a></nav>
  <div class="hero"><a href="#rooms"><img src="${imageUrl(photos[key][0],p.coverUrl)}" alt=""><div class="copy"><b>Parikia · Paros</b><h1>${p.title}</h1><span class="cta">View ${rooms}</span></div></a></div>
  <section id="rooms"><h2>Our ${rooms}</h2><p>${p.intro}</p>
  <div class="rooms ${p.rooms.length===3?'three':''}">${p.rooms.map(r=>`<article><button data-photo><img src="${imageUrl(r.fallback,r.photoUrl)}" alt="${escapeText(r.title)}"></button><h3>${escapeText(r.title)}</h3><span class="label">${Number(r.size)} m² · ${Number(r.guests)} guests</span><p>${escapeText(r.details)}</p><button class="cta" data-book>Check availability</button></article>`).join('')}</div>
@@ -69,6 +70,8 @@ async function start(){
  })
  current=properties.find(p=>p.keyName===key)
  current?property(current):home()
+ translate(main)
+ if(greek) document.title=document.title.replace("Parikia, Paros","Παροικιά, Πάρος").replace(" · Paros"," · Πάρος")
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
 }
 start()
