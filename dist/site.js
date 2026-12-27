@@ -25,7 +25,7 @@ function booking(p){
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
  if(!button||!properties)return
- if(button.id==='menu')popup('<b>Menu</b>'+[['/','Home'],...properties.map(p=>[link(p),p.title]),...(current?[['#rooms',label(current)==='Hotel'?'Rooms':'Studio types'],['#facilities','Facilities'],['#gallery','Gallery']]:[]),['/#paros','Discover Paros'],['/#getting-here','Getting here'],['/#faq','FAQ'],['/hotel-guide.pdf','Hotel Guide'],['#contact','Contact']].map(([href,name])=>'<a class="navlink" href="'+href+'">'+name+'</a>').join(''))
+ if(button.id==='menu')popup('<b>Menu</b>'+[['/','Home'],...properties.map(p=>[link(p),p.title]),...(current?[['#rooms',label(current)==='Hotel'?'Rooms':'Studio types'],['#facilities','Facilities'],['#gallery','Gallery']]:[]),['/#paros','Discover Paros'],['/#beaches','Best beaches'],['/#activities','Activities'],['/#getting-here','Getting here'],['/#faq','FAQ'],['/hotel-guide.pdf','Hotel Guide'],['#contact','Contact']].map(([href,name])=>'<a class="navlink" href="'+href+'">'+name+'</a>').join(''))
  if(button.id==='book'||button.matches('[data-book]'))booking(current)
  if(button.dataset.choice)booking(properties.find(v=>v.keyName===button.dataset.choice))
  if(button.matches('[data-photo]'))popup(button.innerHTML,true)
@@ -43,7 +43,7 @@ function home(){
  <div class="switch">${[0,1,2].map(n=>`<button aria-label="${p.title} photo ${n+1}" aria-pressed="${n===0}" data-slide="${n}"></button>`).join('')}</div>
  </article>`).join('')+`</div>
  <a href="#getting-here" class="location"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Parikia, Paros · Greece <span>Getting here</span></a>
- <section id="paros"><img loading="lazy" src="/images/27.webp" alt="A harbour seen through a stone arch"><div><b>Discover Paros</b><h1>By Livadia Beach</h1><p>Both Helliniko properties are a short walk from the sand. Follow the waterfront into Parikia for dinner, or spend the afternoon exploring the narrow lanes of the old town.</p><a class="cta" href="#island">Things to do</a></div></section>`
+ <section id="paros"><img loading="lazy" src="/images/27.webp" alt="A harbour seen through a stone arch"><div><b>Discover Paros</b><h1>By Livadia Beach</h1><p>Both Helliniko properties are a short walk from the sand. Follow the waterfront into Parikia for dinner, or spend the afternoon exploring the narrow lanes of the old town.</p><a class="cta" href="#island">Sights</a><a class="cta" href="#beaches">Best beaches</a><a class="cta" href="#activities">Activities</a></div></section>`
 }
 function facilities(p){
  const paths={

@@ -69,6 +69,7 @@ const translations={
   "Three single beds, a kitchenette with a toaster and kettle, and space to eat outside on your garden terrace.": "Τρία μονά κρεβάτια, μικρή κουζίνα με φρυγανιέρα και βραστήρα και χώρος για φαγητό στη βεράντα του κήπου."
 }
 Object.assign(translations,{
+ 'Sights':'Αξιοθέατα','Best beaches':'Παραλίες','Activities':'Δραστηριότητες',
  'Facilities':'Παροχές',
  'Home':'Αρχική','Discover Paros':'Ανακαλύψτε την Πάρο','Explore Hotel':'Δείτε το ξενοδοχείο','Explore Studios':'Δείτε τα στούντιο','Things to do':'Δραστηριότητες','By Livadia Beach':'Δίπλα στην παραλία Λιβάδια','Parikia, Paros · Greece':'Παροικιά, Πάρος · Ελλάδα',
  'Both Helliniko properties are a short walk from the sand. Follow the waterfront into Parikia for dinner, or spend the afternoon exploring the narrow lanes of the old town.':'Και οι δύο μονάδες του Helliniko βρίσκονται λίγα βήματα από την αμμουδιά. Ακολουθήστε τον παραλιακό δρόμο για δείπνο στην Παροικιά ή περάστε το απόγευμα στα στενά της παλιάς πόλης.',
