@@ -153,3 +153,13 @@ html:lang(el) :is(.cta,.label,#menu,#book,b,nav a,.location){text-transform:none
 @media(max-width:760px){.island-grid{grid-template-columns:1fr;gap:10px}.guide{flex-direction:column;text-align:center}.island-grid img{max-height:340px}}
 @media(max-width:590px){.languages{position:absolute;left:calc(4.2% + 35px);gap:2px;font-size:.74rem}.brand img{width:103px;margin:-12px 0}html:lang(el) .location{font-size:.77rem}html:lang(el) #book{font-size:.8rem}#book{padding:11px 8px}.navlink{font-size:1.34rem}}
 @media(max-width:365px){.languages{flex-direction:column;font-size:0}.languages button{font-size:.72rem;padding:3px}.location{letter-spacing:0}}
+#facilities{background:#edf1ef;margin-bottom:70px}
+.amenities{max-width:1400px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 4%;text-align:left}
+.amenities article{border-top:1px solid #12395540}
+.amenities h3{display:flex;align-items:center;gap:12px;letter-spacing:-.02em;font-size:1.55rem;line-height:1.2}
+.amenities svg{flex:none;stroke-linecap:round;stroke-linejoin:round;width:26px}
+.amenities ul{list-style:none;padding:0;margin:18px 0 0}
+.amenities li{padding-left:24px;position:relative;margin:8px 0;line-height:1.5}
+.amenities li:before{content:'';position:absolute;left:3px;top:.36em;width:5px;height:10px;border:solid #286059;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+@media(max-width:1050px){.amenities{grid-template-columns:1fr 1fr}.inside nav{gap:14px 20px}}
+@media(max-width:670px){.amenities{grid-template-columns:1fr;gap:18px;margin-top:22px}#facilities{margin-bottom:45px}.inside nav{padding:16px 10px;gap:10px 16px}.inside nav a{letter-spacing:.07em}}

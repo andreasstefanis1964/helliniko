@@ -25,7 +25,7 @@ function booking(p){
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
  if(!button||!properties)return
- if(button.id==='menu')popup('<b>Menu</b>'+[['/','Home'],...properties.map(p=>[link(p),p.title]),...(current?[['#rooms',label(current)==='Hotel'?'Rooms':'Studio types'],['#gallery','Gallery']]:[]),['/#paros','Discover Paros'],['/#getting-here','Getting here'],['/#faq','FAQ'],['/hotel-guide.pdf','Hotel Guide'],['#contact','Contact']].map(([href,name])=>'<a class="navlink" href="'+href+'">'+name+'</a>').join(''))
+ if(button.id==='menu')popup('<b>Menu</b>'+[['/','Home'],...properties.map(p=>[link(p),p.title]),...(current?[['#rooms',label(current)==='Hotel'?'Rooms':'Studio types'],['#facilities','Facilities'],['#gallery','Gallery']]:[]),['/#paros','Discover Paros'],['/#getting-here','Getting here'],['/#faq','FAQ'],['/hotel-guide.pdf','Hotel Guide'],['#contact','Contact']].map(([href,name])=>'<a class="navlink" href="'+href+'">'+name+'</a>').join(''))
  if(button.id==='book'||button.matches('[data-book]'))booking(current)
  if(button.dataset.choice)booking(properties.find(v=>v.keyName===button.dataset.choice))
  if(button.matches('[data-photo]'))popup(button.innerHTML,true)
@@ -45,28 +45,47 @@ function home(){
  <a href="#getting-here" class="location"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Parikia, Paros · Greece <span>Getting here</span></a>
  <section id="paros"><img loading="lazy" src="/images/27.webp" alt="A harbour seen through a stone arch"><div><b>Discover Paros</b><h1>By Livadia Beach</h1><p>Both Helliniko properties are a short walk from the sand. Follow the waterfront into Parikia for dinner, or spend the afternoon exploring the narrow lanes of the old town.</p><a class="cta" href="#island">Things to do</a></div></section>`
 }
+function facilities(p){
+ const paths={
+ room:'M2 19V6m20 13v-7H2m0 5h20M5 12V9h5v3m2 0V7h7q3 0 3 5',
+ garden:'M12 22V10m0 8C2 18 2 10 2 10q8 0 10 8Zm0-4C23 14 22 3 22 3Q12 3 12 14Z',
+ kitchen:'M5 2v7m-3-7v6q3 6 6 0V2M5 11v11m13 0V2q-6 2-5 12h5',
+ bath:'M4 13V6a3 3 0 0 1 6 0M7 8h6M2 13h20q0 7-6 7H8q-6 0-6-7Zm4 7-1 2m13-2 1 2M8 10v.5m4-.5v.5',
+ food:'M3 6h14v6a7 7 0 0 1-14 0Zm14 2h2a3 3 0 0 1 0 6h-2M2 21h18M7 2v1m5-1v1',
+ service:'M2 20h20M4 17h16a8 8 0 0 0-16 0ZM12 9V6m-2 0h4',
+ transport:'M3 18v-6l3-7h12l3 7v6ZM3 12h18M6 15h2m8 0h2M5 18v3m14-3v3'
+ }
+ const groups=p.facilities.map(g=>{
+ const heading=(greek&&g.titleEl)||g.title
+ const lines=((greek&&g.itemsEl)||g.items||'').split('\n').map(s=>s.trim()).filter(Boolean)
+ if(!heading||!lines.length)return ''
+ return `<article><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${Object.hasOwn(paths,g._key)?paths[g._key]:paths.service}"/></svg>${escapeText(heading)}</h3><ul>${lines.map(line=>'<li>'+escapeText(line)+'</li>').join('')}</ul></article>`
+ }).join('')
+ return `<section id="facilities" aria-labelledby="facilities-title"><b>${p.title}</b><h2 id="facilities-title">Facilities</h2><div class="amenities">${groups}</div></section>`
+}
 function property(p){
  const rooms=key==='hotel'?'Rooms':'Studios'
  document.title=p.title+' · Paros'
  main.className='inside'
- main.innerHTML=`<nav><a href="#rooms">${rooms}</a><a href="#gallery">Gallery</a><a href="/#getting-here">Getting here</a><a href="/hotel-guide.pdf" target="_blank" rel="noopener">Hotel Guide</a><a href="#contact">Contact</a></nav>
+ main.innerHTML=`<nav><a href="#rooms">${rooms}</a><a href="#facilities">Facilities</a><a href="#gallery">Gallery</a><a href="/#getting-here">Getting here</a><a href="/hotel-guide.pdf" target="_blank" rel="noopener">Hotel Guide</a><a href="#contact">Contact</a></nav>
  <div class="hero"><a href="#rooms"><img src="${imageUrl(photos[key][0],p.coverUrl)}" alt=""><div class="copy"><b>Parikia · Paros</b><h1>${p.title}</h1><span class="cta">View ${rooms}</span></div></a></div>
  <section id="rooms"><h2>Our ${rooms}</h2><p>${p.intro}</p>
  <div class="rooms ${p.rooms.length===3?'three':''}">${p.rooms.map(r=>`<article><button data-photo><img src="${imageUrl(r.fallback,r.photoUrl)}" alt="${escapeText(r.title)}"></button><h3>${escapeText(r.title)}</h3><span class="label">${Number(r.size)} m² · ${Number(r.guests)} guests</span><p>${escapeText(r.details)}</p><button class="cta" data-book>Check availability</button></article>`).join('')}</div>
- <p>All ${rooms.toLowerCase()} include air conditioning, free Wi-Fi, a mini fridge, a private bathroom with shower and daily housekeeping.</p></section>
+ </section>
+ ${facilities(p)}
  <section id="gallery"><h2>Gallery</h2><div class="gallery">${photos[key].map((n,i)=>`<button data-photo><img loading="lazy" src="${imageUrl(n)}" alt="${p.title} photo ${i+1}"></button>`).join('')}</div><b>Check-in 15:00–21:00 · Check-out 08:00–10:30</b><p>Guests must be at least 18 to check in. Please contact us in advance if you plan to bring a pet.</p><button class="cta" data-book>Book ${label(p)}</button></section>`
 }
 async function start(){
  const defaults=await fetch('/content.json').then(r=>r.json())
  let data=[]
  try{
- const query='*[_type=="property"]{title,keyName,intro,booking,bookingCom,"coverUrl":cover.asset->url,rooms[]{title,details,size,guests,fallback,"photoUrl":photo.asset->url}}'
+ const query='*[_type=="property"]{title,keyName,intro,booking,bookingCom,facilities[]{_key,title,titleEl,items,itemsEl},"coverUrl":cover.asset->url,rooms[]{title,details,size,guests,fallback,"photoUrl":photo.asset->url}}'
  data=(await fetch('https://tsm5gfmj.apicdn.sanity.io/v2025-02-19/data/query/production?query='+encodeURIComponent(query),{signal:AbortSignal.timeout(1600)}).then(r=>r.json())).result||[]
  }catch{}
  properties=defaults.map(d=>{
  const v=data.find(x=>x.keyName===d.keyName)
  const p=v?.rooms?.length?v:d
- return {...p,title:escapeText(p.title||d.title),intro:escapeText(p.intro||d.intro),booking:escapeText(/^https:\/\/book\.roompanda\.com\//.test(p.booking)?p.booking:d.booking),bookingCom:escapeText(/^https:\/\/www\.booking\.com\//.test(p.bookingCom)?p.bookingCom:d.bookingCom)}
+ return {...p,facilities:Array.isArray(p.facilities)?p.facilities:d.facilities,title:escapeText(p.title||d.title),intro:escapeText(p.intro||d.intro),booking:escapeText(/^https:\/\/book\.roompanda\.com\//.test(p.booking)?p.booking:d.booking),bookingCom:escapeText(/^https:\/\/www\.booking\.com\//.test(p.bookingCom)?p.bookingCom:d.bookingCom)}
  })
  current=properties.find(p=>p.keyName===key)
  current?property(current):home()

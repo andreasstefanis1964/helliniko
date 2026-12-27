@@ -33,6 +33,56 @@
         "fallback": 18,
         "details": "A spacious second-floor room for three with views of the garden, the street or the mountains."
       }
+    ],
+    "facilities": [
+      {
+        "_type": "facilityGroup",
+        "_key": "room",
+        "title": "In your room",
+        "titleEl": "Στο δωμάτιο",
+        "items": "Free Wi-Fi throughout the property\nIndividually controlled air conditioning\nNon-smoking accommodation\n28-inch TV and mini fridge\nIn-room safe",
+        "itemsEl": "Δωρεάν Wi-Fi σε όλους τους χώρους\nΑυτόνομος κλιματισμός\nΧώροι διαμονής μη καπνιστών\nΤηλεόραση 28 ιντσών και μικρό ψυγείο\nΧρηματοκιβώτιο στο δωμάτιο"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "garden",
+        "title": "Garden & balconies",
+        "titleEl": "Κήπος και μπαλκόνια",
+        "items": "Garden with bougainvillea\nPrivate balcony in Balcony Double rooms\nGarden, street or mountain views depending on the room",
+        "itemsEl": "Κήπος με μπουκαμβίλιες\nΙδιωτικό μπαλκόνι στα δίκλινα με μπαλκόνι\nΘέα στον κήπο, στον δρόμο ή στο βουνό, ανάλογα με το δωμάτιο"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "bath",
+        "title": "Bathroom & linen",
+        "titleEl": "Μπάνιο και λευκά είδη",
+        "items": "Private shower with hot water around the clock\nHairdryer and toiletries\nBed linen and towels for indoor use\nExtra towel changes on request for a fee",
+        "itemsEl": "Ιδιωτικό ντους με ζεστό νερό όλο το 24ωρο\nΣεσουάρ και προϊόντα περιποίησης\nΚλινοσκεπάσματα και πετσέτες για χρήση στο κατάλυμα\nΕπιπλέον αλλαγή πετσετών κατόπιν αιτήματος, με χρέωση"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "food",
+        "title": "Breakfast & bar",
+        "titleEl": "Πρωινό και μπαρ",
+        "items": "Breakfast buffet at the hotel, 08:00–11:30\nBar and indoor and outdoor seating\nEarly or in-room breakfast on request for a fee",
+        "itemsEl": "Μπουφές πρωινού στο ξενοδοχείο, 08:00–11:30\nΜπαρ και τραπέζια σε εσωτερικό και εξωτερικό χώρο\nΠρωινό νωρίτερα ή στο δωμάτιο κατόπιν αιτήματος, με χρέωση"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "service",
+        "title": "Guest services",
+        "titleEl": "Υπηρεσίες επισκεπτών",
+        "items": "Reception, 07:00–23:00\nDaily housekeeping\nLuggage storage on departure day\nIron on request at reception\nPets welcome on request at no extra cost",
+        "itemsEl": "Υποδοχή, 07:00–23:00\nΚαθημερινή καθαριότητα\nΦύλαξη αποσκευών την ημέρα αναχώρησης\nΣίδερο κατόπιν αιτήματος στην υποδοχή\nΚατοικίδια κατόπιν αιτήματος, χωρίς επιπλέον χρέωση"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "transport",
+        "title": "Parking & transport",
+        "titleEl": "Στάθμευση και μετακινήσεις",
+        "items": "Free municipal parking 190 m away\nPaid private parking 110 m away\nHelp arranging car, motorbike and boat rentals\nExcursion planning at reception",
+        "itemsEl": "Δωρεάν δημοτικός χώρος στάθμευσης στα 190 μ.\nΙδιωτικός χώρος στάθμευσης με χρέωση στα 110 μ.\nΒοήθεια για ενοικίαση αυτοκινήτου, μηχανής ή σκάφους\nΠληροφορίες για εκδρομές στην υποδοχή"
+      }
     ]
   },
   {
@@ -59,6 +109,56 @@
         "guests": 3,
         "fallback": 21,
         "details": "Three single beds, a kitchenette with a toaster and kettle, and space to eat outside on your garden terrace."
+      }
+    ],
+    "facilities": [
+      {
+        "_type": "facilityGroup",
+        "_key": "room",
+        "title": "In your studio",
+        "titleEl": "Στο στούντιο",
+        "items": "Free Wi-Fi throughout the property\nIndividually controlled air conditioning\nNon-smoking accommodation\n28-inch TV and mini fridge\nPrivate terrace with garden views",
+        "itemsEl": "Δωρεάν Wi-Fi σε όλους τους χώρους\nΑυτόνομος κλιματισμός\nΧώροι διαμονής μη καπνιστών\nΤηλεόραση 28 ιντσών και μικρό ψυγείο\nΙδιωτική βεράντα με θέα στον κήπο"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "kitchen",
+        "title": "Private kitchenette",
+        "titleEl": "Ιδιωτική μικρή κουζίνα",
+        "items": "Two cooking rings\nCookware and utensils\nToaster and electric kettle\nFridge with freezer compartment",
+        "itemsEl": "Δύο εστίες μαγειρέματος\nΜαγειρικά σκεύη και εργαλεία\nΦρυγανιέρα και ηλεκτρικός βραστήρας\nΨυγείο με κατάψυξη"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "bath",
+        "title": "Bathroom & linen",
+        "titleEl": "Μπάνιο και λευκά είδη",
+        "items": "Private shower with hot water around the clock\nHairdryer and toiletries\nBed linen and towels for indoor use\nExtra towel changes on request for a fee",
+        "itemsEl": "Ιδιωτικό ντους με ζεστό νερό όλο το 24ωρο\nΣεσουάρ και προϊόντα περιποίησης\nΚλινοσκεπάσματα και πετσέτες για χρήση στο κατάλυμα\nΕπιπλέον αλλαγή πετσετών κατόπιν αιτήματος, με χρέωση"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "food",
+        "title": "Breakfast & outdoor dining",
+        "titleEl": "Πρωινό και εξωτερικοί χώροι",
+        "items": "Breakfast buffet at the hotel, 08:00–11:30\nCafé and shared lounge\nGarden seating and barbecue facilities\nEarly or in-room breakfast on request for a fee",
+        "itemsEl": "Μπουφές πρωινού στο ξενοδοχείο, 08:00–11:30\nΚαφέ και κοινόχρηστο καθιστικό\nΚαθιστικό στον κήπο και εγκαταστάσεις μπάρμπεκιου\nΠρωινό νωρίτερα ή στο δωμάτιο κατόπιν αιτήματος, με χρέωση"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "service",
+        "title": "Guest services",
+        "titleEl": "Υπηρεσίες επισκεπτών",
+        "items": "Reception, 07:00–23:00\nDaily housekeeping\nLuggage storage on departure day\nIron on request at reception\nPets welcome on request at no extra cost",
+        "itemsEl": "Υποδοχή, 07:00–23:00\nΚαθημερινή καθαριότητα\nΦύλαξη αποσκευών την ημέρα αναχώρησης\nΣίδερο κατόπιν αιτήματος στην υποδοχή\nΚατοικίδια κατόπιν αιτήματος, χωρίς επιπλέον χρέωση"
+      },
+      {
+        "_type": "facilityGroup",
+        "_key": "transport",
+        "title": "Parking & transport",
+        "titleEl": "Στάθμευση και μετακινήσεις",
+        "items": "Free municipal parking 190 m away\nPaid private parking 110 m away\nHelp arranging car, motorbike and boat rentals\nExcursion planning at reception",
+        "itemsEl": "Δωρεάν δημοτικός χώρος στάθμευσης στα 190 μ.\nΙδιωτικός χώρος στάθμευσης με χρέωση στα 110 μ.\nΒοήθεια για ενοικίαση αυτοκινήτου, μηχανής ή σκάφους\nΠληροφορίες για εκδρομές στην υποδοχή"
       }
     ]
   }

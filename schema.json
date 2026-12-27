@@ -63,6 +63,39 @@
             ]
           }
         ]
+      },
+      {
+        "name": "facilities",
+        "type": "array",
+        "title": "Facilities / Παροχές",
+        "of": [
+          {
+            "name": "facilityGroup",
+            "type": "object",
+            "fields": [
+              {
+                "name": "title",
+                "type": "string",
+                "title": "Group (EN)"
+              },
+              {
+                "name": "titleEl",
+                "type": "string",
+                "title": "Κατηγορία (EL)"
+              },
+              {
+                "name": "items",
+                "type": "text",
+                "title": "Facilities (EN) — one per line"
+              },
+              {
+                "name": "itemsEl",
+                "type": "text",
+                "title": "Παροχές (EL) — μία ανά γραμμή"
+              }
+            ]
+          }
+        ]
       }
     ]
   }
