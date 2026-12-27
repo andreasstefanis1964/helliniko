@@ -1,0 +1,65 @@
+[
+  {
+    "keyName": "hotel",
+    "title": "Helliniko Hotel",
+    "intro": "Our family-run hotel sits among bougainvillea, a short walk from Livadia Beach. Start with a continental breakfast before heading down to the sea.",
+    "booking": "https://book.roompanda.com/hotelhelliniko",
+    "bookingCom": "https://www.booking.com/hotel/gr/helliniko.en-gb.html",
+    "rooms": [
+      {
+        "_key": "room0",
+        "_type": "room",
+        "title": "Simple Double",
+        "size": 18,
+        "guests": 2,
+        "fallback": 3,
+        "details": "One double or two single beds. Ground-floor rooms overlook the garden, with street or mountain views upstairs."
+      },
+      {
+        "_key": "room1",
+        "_type": "room",
+        "title": "Balcony Double",
+        "size": 18,
+        "guests": 2,
+        "fallback": 2,
+        "details": "A first- or second-floor room with a private balcony and a choice of one double or two single beds."
+      },
+      {
+        "_key": "room2",
+        "_type": "room",
+        "title": "Triple Room",
+        "size": 29,
+        "guests": 3,
+        "fallback": 18,
+        "details": "A spacious second-floor room for three with views of the garden, the street or the mountains."
+      }
+    ]
+  },
+  {
+    "keyName": "studios",
+    "title": "Helliniko Studios",
+    "intro": "Settle into a garden studio with a kitchenette and a terrace of your own. Pick up bread in Parikia and take your time over breakfast outside.",
+    "booking": "https://book.roompanda.com/helliniko-studios",
+    "bookingCom": "https://www.booking.com/hotel/gr/helliniko-studios.en-gb.html",
+    "rooms": [
+      {
+        "_key": "room0",
+        "_type": "room",
+        "title": "Mini Studio Double",
+        "size": 20,
+        "guests": 2,
+        "fallback": 1,
+        "details": "One double or two single beds, a two-hob kitchenette and a private terrace overlooking the garden."
+      },
+      {
+        "_key": "room1",
+        "_type": "room",
+        "title": "Mini Studio Triple",
+        "size": 38,
+        "guests": 3,
+        "fallback": 21,
+        "details": "Three single beds, a kitchenette with a toaster and kettle, and space to eat outside on your garden terrace."
+      }
+    ]
+  }
+]

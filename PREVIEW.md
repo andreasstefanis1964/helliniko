@@ -1,0 +1,7 @@
+# Helliniko Paros
+
+Serve dist as the static web root. The preview uses Cloudflare Workers Static Assets with no custom domain. The routes /hotel/ and /studios/ share the same origin. Deployments are manual.
+
+Content comes from the production dataset of Sanity project tsm5gfmj. Edit the two properties at https://helliniko-paros.sanity.studio/ and preserve keyName values hotel and studios. The image fields override local images. Keep dist/content.json in sync as an offline fallback for CMS failures.
+
+Before going live allow the production origin in Sanity CORS, remove the noindex metadata in the three HTML files, and check the room photographs and booking links. The existing domain still serves the original website.

@@ -1,0 +1,69 @@
+[
+  {
+    "name": "property",
+    "type": "document",
+    "title": "Properties",
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "keyName",
+        "type": "string"
+      },
+      {
+        "name": "intro",
+        "type": "text"
+      },
+      {
+        "name": "cover",
+        "type": "image"
+      },
+      {
+        "name": "booking",
+        "type": "url"
+      },
+      {
+        "name": "bookingCom",
+        "type": "url"
+      },
+      {
+        "name": "rooms",
+        "type": "array",
+        "of": [
+          {
+            "type": "object",
+            "name": "room",
+            "fields": [
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "details",
+                "type": "text"
+              },
+              {
+                "name": "guests",
+                "type": "number"
+              },
+              {
+                "name": "size",
+                "type": "number"
+              },
+              {
+                "name": "photo",
+                "type": "image"
+              },
+              {
+                "name": "fallback",
+                "type": "number"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
