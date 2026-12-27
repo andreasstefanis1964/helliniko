@@ -11,3 +11,5 @@ English is the default. The EN / EL controls save the selected language in local
 Each property has its own facilities array in Sanity. Edit the English and Greek titles and lists separately, one amenity per line. The Studio controls the order of the groups. The parking information follows the bilingual guest directory.
 
 The bilingual activity and beach guides are in dist/paros.js. The map uses the locally hosted Leaflet library with standard OpenStreetMap tiles, requested when the section approaches the viewport. The six map markers use beach coordinates. Google Maps handles directions and final access.
+
+Deploy worker.mjs as the main module with dist as assets (default asset-first routing). The handler serves /api/weather. NOAA airport observations older than 90 minutes are excluded. MET Norway provides the hourly Parikia forecast and is credited in the detail view. Refresh requests run every five minutes on visible pages. The time shown uses Europe/Athens. No API credentials or visitor geolocation are required.

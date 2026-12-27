@@ -195,3 +195,18 @@ html:lang(el) :is(.cta,.label,#menu,#book,b,nav a,.location){text-transform:none
 #beach-map{height:330px}
 }
 @media(max-width:440px){.beach-list small{display:none}.beach-list strong{font-size:1rem}#beach-map{height:305px}}
+#weather{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;white-space:nowrap;font-size:.95rem;font-variant-numeric:tabular-nums}
+#weather:hover{text-decoration:underline;text-underline-offset:4px}
+#weather svg,.meteo svg{width:24px;stroke-linecap:round;stroke-linejoin:round}
+#weather .place{font-family:Georgia,serif;font-size:1.08rem}
+.meteo{padding:10px 0}
+.meteo h2{font-size:2.1rem;margin:0 0 15px}
+.meteo .temperature{font:3.3rem Georgia,serif}
+.meteo small{display:block;font-size:.84rem;margin:8px 0}
+.meteo a{text-decoration:underline}
+.meteo .hours{display:flex;justify-content:space-evenly;gap:6px;border-block:1px solid #12395540;margin:18px 0;padding:16px 0}
+.meteo .hours div{display:grid;justify-items:center;gap:8px;flex:1;font-size:.9rem}
+.meteo .hours strong{font:1.4rem Georgia,serif}
+.meteo .reload{margin-top:8px;text-decoration:underline}
+@media(max-width:1150px){#weather .place{display:none}.actions{gap:12px}#book{padding-inline:14px}}
+@media(max-width:700px){.actions{flex-direction:column-reverse;gap:0}.languages{position:absolute;left:calc(4.2% + 35px);gap:3px}#weather{font-size:.85rem;gap:4px;min-height:34px}#weather svg{width:19px}}
