@@ -90,6 +90,14 @@ async function start(){
  current=properties.find(p=>p.keyName===key)
  current?property(current):home()
  translate(main)
+ if(current){
+  const nav=main.querySelector("nav")
+  nav.className="property-nav"
+  document.querySelector("header").after(nav)
+  const offset=()=>document.documentElement.style.setProperty("--nav-height",nav.offsetHeight+"px")
+  offset()
+  new ResizeObserver(offset).observe(nav)
+ }
  if(greek) document.title=document.title.replace("Parikia, Paros","Παροικιά, Πάρος").replace(" · Paros"," · Πάρος")
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
 }
