@@ -223,3 +223,7 @@ header,.property-nav{box-shadow:0 1px 0 #12395515}
  header .brand img{width:93px;margin:-12px 0}
  .property-nav{padding-block:7px;row-gap:5px}
 }
+
+footer{flex-wrap:wrap;padding-bottom:26px}
+.site-credit{width:100%;text-align:center;border-top:1px solid #12395530;padding-top:22px;font-size:.81rem}
+.site-credit a{display:inline-block;font-weight:600;letter-spacing:.025em;text-decoration:underline;text-underline-offset:3px}
