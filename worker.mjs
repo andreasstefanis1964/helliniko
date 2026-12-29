@@ -23,6 +23,8 @@ async function source(url,key,ctx){
 export default {
  async fetch(req,env,ctx){
  const u=new URL(req.url)
+ const redirects=new Map([['/page1.html','/hotel/'],['/page2.html','/studios/'],['/assets/files/hotel-directory2026_ENEL.pages.pdf','/hotel-guide.pdf']])
+ if(redirects.has(u.pathname))return Response.redirect('https://hotelhelliniko.gr'+redirects.get(u.pathname)+u.search,301)
  if(u.pathname!=='/api/weather')return new Response('Not found',{status:404})
  if(req.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET'}})
  const [reports,model]=await Promise.all([airport,town].map((url,i)=>source(url,u.origin+'/api/weather/station-v2-'+i,ctx).catch(()=>null)))
