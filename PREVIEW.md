@@ -6,7 +6,7 @@ Content comes from the production dataset of Sanity project tsm5gfmj. Edit the t
 
 The original hosting and DNS records remain in place. To revert, remove only the production Worker route for https://hotelhelliniko.gr/*. The separate preview uses helliniko-paros-preview and must retain noindex.
 
-English is the default. The EN / EL controls save the selected language in local storage on the same origin. Greek copy is maintained in dist/language.js, keyed by English source text. Update the Greek entries when editing English fields in Sanity. The transport information, FAQ and island guide live in dist/index.html. The original bilingual guest directory is served at /hotel-guide.pdf.
+English is the default. Greek pages use the /el/ prefix. Run npm ci and npm run build with Node 22.13+ after updating templates, translations or dist/content.json to regenerate the six pages, structured data and sitemap. Greek copy is maintained in dist/language.js, keyed by English source text. Update the Greek entries when editing English fields in Sanity. The transport information, FAQ and island guide live in templates/home.html and dist/paros.js. The original bilingual guest directory is served at /hotel-guide.pdf.
 
 Each property has its own facilities array in Sanity. Edit the English and Greek titles and lists separately, one amenity per line. The Studio controls the order of the groups. The parking information follows the bilingual guest directory.
 

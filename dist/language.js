@@ -71,7 +71,7 @@ const translations={
 Object.assign(translations,{
  'Sights':'Αξιοθέατα','Best beaches':'Παραλίες','Activities':'Δραστηριότητες',
  'Facilities':'Παροχές',
- 'Home':'Αρχική','Discover Paros':'Ανακαλύψτε την Πάρο','Explore Hotel':'Δείτε το ξενοδοχείο','Explore Studios':'Δείτε τα στούντιο','Things to do':'Δραστηριότητες','By Livadia Beach':'Δίπλα στην παραλία Λιβάδια','Parikia, Paros · Greece':'Παροικιά, Πάρος · Ελλάδα',
+ 'Home':'Αρχική','Discover Paros':'Ανακαλύψτε την Πάρο','Explore Hotel':'Δείτε το ξενοδοχείο','Explore Studios':'Δείτε τα στούντιο','Things to do':'Δραστηριότητες','Stay by Livadia Beach in Parikia':'Διαμονή στα Λιβάδια της Παροικιάς','Parikia, Paros · Greece':'Παροικιά, Πάρος · Ελλάδα',
  'Both Helliniko properties are a short walk from the sand. Follow the waterfront into Parikia for dinner, or spend the afternoon exploring the narrow lanes of the old town.':'Και οι δύο μονάδες του Helliniko βρίσκονται λίγα βήματα από την αμμουδιά. Ακολουθήστε τον παραλιακό δρόμο για δείπνο στην Παροικιά ή περάστε το απόγευμα στα στενά της παλιάς πόλης.',
  'Rooms':'Δωμάτια','Studios':'Στούντιο','Studio types':'Τύποι στούντιο','Gallery':'Φωτογραφίες','Our Rooms':'Τα δωμάτιά μας','Our Studios':'Τα στούντιό μας','View Rooms':'Δείτε τα δωμάτια','View Studios':'Δείτε τα στούντιο','Check availability':'Έλεγχος διαθεσιμότητας',
  'Choose your stay':'Επιλέξτε κατάλυμα','Book your stay':'Κράτηση','Choose where to check availability and rates.':'Επιλέξτε πού θέλετε να δείτε διαθεσιμότητα και τιμές.','Book direct':'Απευθείας κράτηση','Book Hotel':'Κράτηση ξενοδοχείου','Book Studios':'Κράτηση στούντιο',
@@ -79,7 +79,7 @@ Object.assign(translations,{
  'Guests must be at least 18 to check in. Please contact us in advance if you plan to bring a pet.':'Για το check-in απαιτείται ηλικία τουλάχιστον 18 ετών. Αν ταξιδεύετε με κατοικίδιο, επικοινωνήστε μαζί μας πριν την άφιξή σας.',
  'Close':'Κλείσιμο','A harbour seen through a stone arch':'Λιμάνι μέσα από πέτρινη καμάρα','Fishing boats in Naoussa':'Ψαροκάικα στη Νάουσα','A flower-lined lane in Paros':'Ανθισμένο στενό της Πάρου','The rocky coves of Kolymbithres':'Οι βραχώδεις κολπίσκοι στις Κολυμπήθρες','Hotel Helliniko near Livadia Beach in Parikia':'Το Helliniko κοντά στα Λιβάδια της Παροικιάς'
 })
-const greek=localStorage.getItem('helliniko-language')==='el'
+const greek=location.pathname.startsWith('/el/')
 document.documentElement.lang=greek?'el':'en'
 function localize(text){
  const t=text.trim()
@@ -95,13 +95,11 @@ function translate(root){
  for(let attr of ['alt','aria-label','title'])if(n.hasAttribute(attr))n.setAttribute(attr,localize(n.getAttribute(attr)))
  })
 }
-translate(document.body)
-document.querySelectorAll('.languages button').forEach(button=>{
- button.setAttribute('aria-pressed',String(button.lang===document.documentElement.lang))
- button.onclick=()=>{
- if(button.lang!==document.documentElement.lang){
- localStorage.setItem('helliniko-language',button.lang)
- location.reload()
- }
- }
-})
+function localLinks(root){
+ if(greek)root.querySelectorAll('a[href="/"],a[href^="/#"]').forEach(a=>a.setAttribute('href','/el'+a.getAttribute('href')))
+}
+function syncLanguageLinks(){
+ document.querySelectorAll('.languages a').forEach(a=>a.hash=location.hash)
+}
+window.addEventListener('hashchange',syncLanguageLinks)
+syncLanguageLinks()

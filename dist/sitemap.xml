@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://hotelhelliniko.gr/</loc></url>
-<url><loc>https://hotelhelliniko.gr/hotel/</loc></url>
-<url><loc>https://hotelhelliniko.gr/studios/</loc></url>
+  <url><loc>https://hotelhelliniko.gr/</loc></url>
+  <url><loc>https://hotelhelliniko.gr/el/</loc></url>
+  <url><loc>https://hotelhelliniko.gr/hotel/</loc></url>
+  <url><loc>https://hotelhelliniko.gr/el/hotel/</loc></url>
+  <url><loc>https://hotelhelliniko.gr/studios/</loc></url>
+  <url><loc>https://hotelhelliniko.gr/el/studios/</loc></url>
 </urlset>

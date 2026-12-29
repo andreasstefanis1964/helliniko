@@ -132,8 +132,8 @@ details[open] summary:after{content:'−'}
 }
 .actions,.languages,.guide,.guide>div+div{display:flex;align-items:center;gap:22px}
 .languages{gap:6px;font-size:.81rem}
-.languages button{padding:9px 2px}
-.languages button[aria-pressed=true]{font-weight:bold;text-decoration:underline;text-underline-offset:5px}
+.languages a{padding:9px 2px}
+.languages a[aria-current=page]{font-weight:bold;text-decoration:underline;text-underline-offset:5px}
 .island-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:left;margin:42px 0}
 .island-grid img{width:100%;aspect-ratio:1.28;object-fit:cover}
 .walk{border-block:1px solid #12395540;padding:38px 0}
@@ -152,7 +152,7 @@ html:lang(el) :is(.cta,.label,#menu,#book,b,nav a,.location){text-transform:none
 @media(max-width:980px){.head-links a{display:none}.actions{gap:10px}#book{padding:12px}.guide>div+div{flex-direction:column}}
 @media(max-width:760px){.island-grid{grid-template-columns:1fr;gap:10px}.guide{flex-direction:column;text-align:center}.island-grid img{max-height:340px}}
 @media(max-width:590px){.languages{position:absolute;left:calc(4.2% + 35px);gap:2px;font-size:.74rem}.brand img{width:103px;margin:-12px 0}html:lang(el) .location{font-size:.77rem}html:lang(el) #book{font-size:.8rem}#book{padding:11px 8px}.navlink{font-size:1.34rem}}
-@media(max-width:365px){.languages{flex-direction:column;font-size:0}.languages button{font-size:.72rem;padding:3px}.location{letter-spacing:0}}
+@media(max-width:365px){.languages{flex-direction:column;font-size:0}.languages a{font-size:.72rem;padding:3px}.location{letter-spacing:0}}
 #facilities{background:#edf1ef;margin-bottom:70px}
 .amenities{max-width:1400px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 4%;text-align:left}
 .amenities article{border-top:1px solid #12395540}
