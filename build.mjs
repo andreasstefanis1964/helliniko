@@ -46,7 +46,7 @@ for(const key of Object.keys(pages))for(const lang of ['en','el']){
  run('translate(document.body);localLinks(document.body)')
  const credit=add('small',{class:'site-credit'},d.querySelector('footer'))
  credit.append(el?'Η ιστοσελίδα σχεδιάστηκε και κατασκευάστηκε από την ':'Website designed and developed by ')
- add('a',{href:'https://ela-tourism-technologies.com/'+(el?'el/':''),target:'_blank',rel:'noopener'},credit).textContent='A.S. ELA TOURISM TECHNOLOGIES LTD'
+ add('a',{href:'https://ela-tourism-technologies.com/el/',target:'_blank',rel:'noopener'},credit).textContent='A.S. ELA TOURISM TECHNOLOGIES LTD'
  await run(read('dist/site.js'))
  if(home)run(read('dist/paros.js'))
  d.documentElement.removeAttribute('style')
